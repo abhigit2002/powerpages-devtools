@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildQuery,odataLiteral} from '../src/query.js';
+const params=url=>new URLSearchParams(url.split('?')[1]);
+test('select and top',()=>{const p=params(buildQuery({table:'accounts',select:['name','accountid'],top:10}));assert.equal(p.get('$select'),'name,accountid');assert.equal(p.get('$top'),'10');});
+test('apostrophes',()=>assert.equal(odataLiteral("O'Brien"),"'O''Brien'"));
+test('special characters',()=>assert.equal(params(buildQuery({table:'contacts',filters:[{field:'fullname',operator:'eq',value:'A & B'}]})).get('$filter'),"fullname eq 'A & B'"));
+test('multiple filters',()=>assert.equal(params(buildQuery({table:'accounts',filters:[{field:'statecode',operator:'eq',value:0},{field:'enabled',operator:'eq',value:true}]})).get('$filter'),'statecode eq 0 and enabled eq true'));
+test('invalid name',()=>assert.throws(()=>buildQuery({table:'accounts?bad'})));
+test('invalid operator',()=>assert.throws(()=>buildQuery({table:'accounts',filters:[{field:'name',operator:'bad',value:'x'}]})));
+test('invalid top',()=>assert.throws(()=>buildQuery({table:'accounts',top:5001})));
+test('nonfinite',()=>assert.throws(()=>odataLiteral(Infinity)));
