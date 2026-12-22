@@ -1,14 +1,31 @@
 {
   "name": "powerpages-devtools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "start": "node server.js"
+    "start": "node server.js",
+    "pack:check": "npm pack --dry-run"
   },
   "license": "MIT",
   "engines": {
     "node": ">=18"
-  }
+  },
+  "description": "Offline Dataverse Web API query builder for Power Pages",
+  "exports": "./src/query.js",
+  "files": [
+    "src/query.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhigit2002/powerpages-devtools.git"
+  },
+  "keywords": [
+    "power-pages",
+    "dataverse",
+    "odata"
+  ]
 }
