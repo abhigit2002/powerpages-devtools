@@ -1,0 +1,12 @@
+name: Certificate expiry research
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test date comparison without tenant access
+        shell: pwsh
+        run: ./research/issue-797/test-expiry.ps1
