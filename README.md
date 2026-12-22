@@ -32,3 +32,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Reproducible issues and focused pull req
 ## License
 
 [MIT](LICENSE).
+
+## Library usage (local checkout)
+
+```js
+import { buildQuery } from './src/query.js';
+const url = buildQuery({table: 'contacts', filters: [{field: 'statecode', operator: 'eq', value: 0}], orderBy: [{field: 'fullname'}], top: 10});
+```
+
+Version 0.2.0 is being prepared for packaging. It is not yet published to npm. Run `npm run pack:check` to inspect package contents.
