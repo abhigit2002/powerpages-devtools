@@ -10,3 +10,11 @@ test('invalid name',()=>assert.throws(()=>buildQuery({table:'accounts?bad'})));
 test('invalid operator',()=>assert.throws(()=>buildQuery({table:'accounts',filters:[{field:'name',operator:'bad',value:'x'}]})));
 test('invalid top',()=>assert.throws(()=>buildQuery({table:'accounts',top:5001})));
 test('nonfinite',()=>assert.throws(()=>odataLiteral(Infinity)));
+
+test('GUID lookup',()=>assert.equal(params(buildQuery({table:'contacts',filters:[{field:'_parentcustomerid_value',operator:'eq',value:'11111111-2222-4333-8444-555555555555',type:'guid'}]})).get('$filter'),'_parentcustomerid_value eq 11111111-2222-4333-8444-555555555555'));
+test('invalid GUID',()=>assert.throws(()=>odataLiteral('bad','guid')));
+test('GUID injection rejected',()=>assert.throws(()=>odataLiteral('11111111-2222-4333-8444-555555555555 or true','guid')));
+test('GUID string remains quoted by default',()=>assert.equal(odataLiteral('11111111-2222-4333-8444-555555555555'),"'11111111-2222-4333-8444-555555555555'"));
+test('ordering',()=>assert.equal(params(buildQuery({table:'accounts',orderBy:[{field:'name'},{field:'createdon',direction:'desc'}]})).get('$orderby'),'name asc,createdon desc'));
+test('invalid ordering direction',()=>assert.throws(()=>buildQuery({table:'accounts',orderBy:[{field:'name',direction:'bad'}]})));
+test('invalid ordering field',()=>assert.throws(()=>buildQuery({table:'accounts',orderBy:[{field:'name desc'}]})));
