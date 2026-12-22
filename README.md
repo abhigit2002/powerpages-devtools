@@ -10,11 +10,11 @@ Install Node.js 18 or newer, clone this repository and run:
 npm start
 ```
 
-Open http://127.0.0.1:3000. No dependencies or API keys required. Run `npm test` to execute eight unit tests.
+Open http://127.0.0.1:3000. No dependencies or API keys required. Run `npm test` to execute the unit tests.
 
 ## Features
 
-- Generate relative `/_api/` URLs with `$select`, `$filter` and `$top`.
+- Generate relative `/_api/` URLs with `$select`, `$filter`, `$orderby` and `$top`.
 - String, number, boolean, null and validated GUID comparison values.
 - Escape apostrophes and encode query parameters.
 - Copy generated URLs without executing requests.
@@ -23,7 +23,7 @@ Example: select `name,accountid` from `accounts`, filter `statecode eq 0`, and l
 
 ## Limitations
 
-The UI supports one filter; the underlying library supports multiple AND conditions. Nested filters and expand are not yet supported. The query library supports ordering; the UI does not yet expose ordering controls. Verify queries against your schema and configure authorized Power Pages table permissions and Web API site settings separately. This is not an official Microsoft product.
+The UI supports multiple AND filters and one sorting field. The library supports multiple sorting fields. Nested filters and expand are not yet supported. Verify queries against your schema and configure authorized Power Pages table permissions and Web API site settings separately. This is not an official Microsoft product.
 
 ## Contributing
 
